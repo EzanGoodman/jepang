@@ -482,6 +482,219 @@ h1 {
   .reveal { transform: none; }
 }
 </style>
+<style id="bc-style">
+/* ===== Tambahan: Basic Conversation + History (blok terpisah, tidak mengubah CSS lama) ===== */
+:root {
+  --ok: #17724A;
+  --ok-soft: #DDF3E8;
+  --bad: #B3261E;
+  --bad-soft: #FBE3E0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ok: #5FD39A;
+    --ok-soft: #12372A;
+    --bad: #FF8B80;
+    --bad-soft: #3F1D1B;
+  }
+}
+:root[data-theme="dark"] {
+  --ok: #5FD39A;
+  --ok-soft: #12372A;
+  --bad: #FF8B80;
+  --bad-soft: #3F1D1B;
+}
+
+.bc-glyph { font-family: var(--font-kana); font-weight: 600; }
+.bc-h {
+  margin: 14px 0 0;
+  font-size: clamp(1.5rem, 6vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.bc-intro { margin: 12px 0 0; color: var(--muted); }
+.bc-tiles { margin-top: 18px; }
+.bc-note {
+  margin-top: 22px;
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.bc-note summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.bc-note > *:not(summary) { margin: 0 0 12px; }
+.bc-note ul { padding-left: 1.2rem; }
+.bc-note li { margin-bottom: 6px; }
+.bc-note p:last-child, .bc-note ul:last-child { margin-bottom: 16px; }
+
+/* ---------- Belajar ---------- */
+.bc-table {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.bc-head, .bc-phrase { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 4px 14px; padding: 12px 14px; }
+.bc-head { padding-block: 10px; background: var(--accent-soft); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.bc-list { list-style: none; margin: 0; padding: 0; }
+.bc-phrase { border-top: 1px solid var(--line); }
+.bc-list .bc-phrase:first-child { border-top: 0; }
+.bc-jp { font-family: var(--font-kana); font-size: 1.15rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.bc-ro { display: block; margin-top: 2px; font-family: var(--font-ui); font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+.bc-arti { align-self: center; font-weight: 600; overflow-wrap: anywhere; }
+.bc-cats { list-style: none; margin: 16px 0 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.bc-catrow { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-top: 1px solid var(--line); font-weight: 600; }
+.bc-catrow:first-child { border-top: 0; }
+.bc-cta {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding-top: 18px;
+  padding-bottom: 6px;
+  background: linear-gradient(to top, var(--bg) 78%, transparent);
+}
+.bc-body { padding-bottom: 8px; }
+.bc-hint { margin: 8px 0 0; font-size: 0.85rem; text-align: center; }
+
+/* ---------- Kuis ---------- */
+.bc-timer { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 12px; margin-top: 14px; }
+.bc-timer-label { color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.bc-secs { min-width: 1.2ch; text-align: right; font-size: 1.6rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.bc-track { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bc-bar { height: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(1); }
+.bc-bar.low { background: var(--bad); }
+.bc-qcard {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  margin-top: 16px;
+  padding: 20px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: center;
+}
+.bc-qlabel { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.bc-qmain { font-family: var(--font-kana); font-weight: 600; font-size: clamp(1.7rem, 7vw, 2.3rem); line-height: 1.3; overflow-wrap: anywhere; }
+.bc-qmain.is-id { font-family: var(--font-ui); font-weight: 800; font-size: clamp(1.4rem, 6vw, 1.9rem); }
+.bc-qsub { min-height: 1.4em; color: var(--accent); font-weight: 700; font-size: 1.05rem; }
+.bc-opts { display: grid; gap: 10px; margin-top: 16px; }
+.bc-opt {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 10px 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.bc-opt:disabled { color: var(--ink); cursor: default; }
+.bc-opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.bc-opt-k { font-size: 0.8rem; font-weight: 800; color: var(--muted); }
+.bc-opt-t { font-weight: 600; font-size: 1.05rem; line-height: 1.35; overflow-wrap: anywhere; }
+.bc-opt-t .jp { display: block; font-family: var(--font-kana); font-size: 1.2rem; }
+.bc-opt-r { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+@media (hover: hover) { .bc-opt:not(:disabled):hover { border-color: var(--accent); } }
+
+/* ---------- Hasil ---------- */
+.bc-score {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  margin-top: 16px;
+  padding: 22px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: center;
+}
+.bc-score-num { font-size: 3.4rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.bc-score-num small { font-size: 1.6rem; font-weight: 700; color: var(--muted); }
+.bc-score-cap { color: var(--muted); font-size: 0.9rem; }
+.bc-score-msg { margin: 6px 0 0; font-weight: 700; text-wrap: balance; }
+.bc-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.bc-chip { padding: 3px 12px; border-radius: 999px; background: var(--accent-soft); font-size: 0.82rem; font-weight: 700; }
+.bc-chip.ok { background: var(--ok-soft); color: var(--ok); }
+.bc-chip.bad { background: var(--bad-soft); color: var(--bad); }
+.bc-exp { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-top: 12px; padding: 12px 16px; background: var(--accent-soft); border-radius: 14px; }
+.bc-exp strong { font-size: 1.3rem; font-weight: 800; color: var(--ink); }
+.bc-exp span { font-size: 0.9rem; font-weight: 600; }
+.bc-sec-title { margin: 22px 0 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.bc-review { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.bc-rv { display: grid; gap: 10px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.bc-rv-q { font-weight: 800; font-size: 1.1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.bc-rv-q .jp, .bc-rv-a .jp { font-family: var(--font-kana); font-weight: 600; }
+.bc-rv-row { display: grid; grid-template-columns: 7.8rem minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.bc-rv-lab { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.bc-rv-a { font-weight: 600; overflow-wrap: anywhere; }
+.bc-rv-a small { display: block; font-size: 0.82rem; opacity: 0.85; }
+.bc-rv-row.bad { color: var(--bad); }
+.bc-rv-row.ok { color: var(--ok); }
+.bc-perfect { margin: 18px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--ok-soft); color: var(--ok); font-weight: 700; text-align: center; }
+.bc-actions { margin-top: 22px; padding-bottom: 8px; }
+
+/* ---------- History (pojok kiri bawah) ---------- */
+body[data-hist="on"] #app { padding-bottom: 4.75rem; }
+.hist-btn {
+  position: fixed;
+  z-index: 40;
+  left: max(16px, env(safe-area-inset-left, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  font-weight: 700;
+  cursor: pointer;
+}
+.hist-btn svg { width: 20px; height: 20px; flex: none; }
+.hist-panel {
+  position: fixed;
+  z-index: 40;
+  left: max(16px, env(safe-area-inset-left, 0px));
+  bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 56px);
+  width: min(21rem, calc(100% - 32px));
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+.hist-kicker { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.hist-menu { margin: 6px 0 0; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.hist-cat { margin: 0; font-size: 1.2rem; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.hist-when { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.hist-empty { margin: 4px 0 0; color: var(--muted); }
+.hist-go {
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0 16px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+</style>
 </head>
 <body>
 <main id="app">
@@ -602,9 +815,92 @@ h1 {
       <button id="toMenu" class="secondary" type="button">Balik ke menu</button>
     </div>
   </section>
+
+  <!-- ===== Tambahan: Basic Conversation ===== -->
+  <section id="bc-menu" class="screen" hidden aria-labelledby="bcmTitle">
+    <header class="bar">
+      <button id="bcmBack" class="ghost" type="button">← Menu</button>
+      <span></span>
+      <span class="counter"></span>
+    </header>
+    <h2 id="bcmTitle" class="bc-h">Basic Conversation</h2>
+    <p class="bc-intro"><span lang="ja">基本会話</span> (Kihon Kaiwa). Kalimat yang benar-benar dipakai ngobrol sehari-hari, termasuk bahasa kasual. Pelajari satu kategori, lalu langsung jawab soalnya. Tiap soal punya waktu 5 detik.</p>
+    <div id="bcmTiles" class="tiles bc-tiles"></div>
+    <details class="bc-note">
+      <summary>Catatan belajar: kasual dan sopan</summary>
+      <p>Bahasa Jepang punya perbedaan antara bahasa kasual dan sopan.</p>
+      <ul>
+        <li><strong>Kasual:</strong> <span lang="ja">何してる？</span> (Nani shiteru?) = Sedang apa?</li>
+        <li><strong>Sopan:</strong> <span lang="ja">何をしていますか？</span> (Nani o shiteimasu ka?) = Sedang apa?</li>
+      </ul>
+      <p>Gunakan bahasa kasual dengan teman sebaya atau orang yang sudah akrab. Gunakan bahasa sopan ketika berbicara dengan orang yang belum dikenal, terutama dalam situasi formal.</p>
+      <p><strong>Saran urutan:</strong> kuasai dulu kumpulan percakapan ini, lalu lanjut ke Vocabulary. Jangan buru-buru masuk Grammar sebelum kamu punya cukup banyak contoh kalimat di kepala.</p>
+    </details>
+  </section>
+
+  <section id="bc-study" class="screen" hidden aria-labelledby="bcsTitle">
+    <header class="bar">
+      <button id="bcsBack" class="ghost" type="button">← Kategori</button>
+      <span></span>
+      <span id="bcsCount" class="counter"></span>
+    </header>
+    <h2 id="bcsTitle" class="bc-h"></h2>
+    <p id="bcsSub" class="bc-intro"></p>
+    <div id="bcsBody" class="bc-body"></div>
+    <div class="bc-cta">
+      <button id="bcsStart" class="primary" type="button">Mulai soal</button>
+      <p id="bcsHint" class="bc-hint muted"></p>
+    </div>
+  </section>
+
+  <section id="bc-quiz" class="screen" hidden aria-label="Kuis Basic Conversation">
+    <header class="bar">
+      <button id="bcqExit" class="ghost" type="button">← Keluar</button>
+      <h2 id="bcqTitle" class="topic-name"></h2>
+      <span id="bcqCounter" class="counter"></span>
+    </header>
+    <div class="progress" aria-hidden="true"><span id="bcqProg"></span></div>
+    <div class="bc-timer" role="timer" aria-label="Sisa waktu menjawab">
+      <span id="bcqTLabel" class="bc-timer-label">Sisa waktu</span>
+      <span id="bcqSecs" class="bc-secs" aria-hidden="true">5</span>
+      <div class="bc-track" aria-hidden="true"><div id="bcqBar" class="bc-bar"></div></div>
+    </div>
+    <div class="bc-qcard">
+      <span id="bcqLabel" class="bc-qlabel"></span>
+      <div id="bcqMain" class="bc-qmain"></div>
+      <div id="bcqSub" class="bc-qsub"></div>
+    </div>
+    <div id="bcqOpts" class="bc-opts" role="group" aria-labelledby="bcqLabel"></div>
+  </section>
+
+  <section id="bc-result" class="screen" hidden aria-labelledby="bcrTitle">
+    <header class="bar">
+      <button id="bcrMenu" class="ghost" type="button">← Kategori</button>
+      <span></span>
+      <span class="counter"></span>
+    </header>
+    <h2 id="bcrTitle" class="bc-h">Hasil</h2>
+    <div id="bcrBody"></div>
+    <div class="actions bc-actions">
+      <button id="bcrAgain" class="primary" type="button">Ulangi soal, urutan diacak</button>
+      <button id="bcrStudy" class="secondary" type="button">Pelajari lagi</button>
+      <button id="bcrOther" class="secondary" type="button">Kategori lain</button>
+    </div>
+  </section>
 </main>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- ===== Tambahan: History pojok kiri bawah ===== -->
+<button id="hbtn" class="hist-btn" type="button" aria-expanded="false" aria-controls="hpanel" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+  <span>History</span>
+</button>
+<div id="hpanel" class="hist-panel" role="dialog" aria-label="Terakhir dipelajari" hidden>
+  <p class="hist-kicker">Terakhir dipelajari</p>
+  <div id="hbody"></div>
+</div>
+
 
 <dialog id="lb" class="modal" aria-labelledby="lbTitle">
   <div class="modal-card">
@@ -1088,10 +1384,8 @@ function maxExpFor(level) {
 }
 
 function titleFor(level) {
-  if (level >= 999) return "Creator";
   return level <= 10 ? "Newbie" : level <= 20 ? "Mid" : "Native";
 }
-
 
 // Tambah EXP; sisa EXP berlebih dibawa ke level berikutnya. Return jumlah level yang naik.
 function addExp(p, gain) {
@@ -1428,6 +1722,756 @@ $("btnLb").addEventListener("click", () => {
 });
 $("lbClose").addEventListener("click", () => lb.close());
 lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+</script>
+<script id="bc-script">
+/* ===== Tambahan: Basic Conversation + History. Blok terpisah, tidak menyentuh kode lama
+   dan tidak menulis apa pun ke Firebase kecuali EXP lewat event "ezan:session-complete". ===== */
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---- bc-logic:start
+  var QUIZ_MS = 5000;     // waktu menjawab per soal
+  var MAX_PER_CAT = 10;   // soal maksimum per kategori
+  var MIX_PER_CAT = 2;    // soal per kategori di Latihan
+
+  // [nama, keterangan, catatan, [[Jepang, cara baca, arti], ...]]
+  var CATS_RAW = [
+    ["Greetings", "Salam dan sapaan", "", [
+      ["おはよう", "Ohayou", "Selamat pagi"],
+      ["おはようございます", "Ohayou gozaimasu", "Selamat pagi (sopan)"],
+      ["こんにちは", "Konnichiwa", "Halo / selamat siang"],
+      ["こんばんは", "Konbanwa", "Selamat malam"],
+      ["おやすみ", "Oyasumi", "Selamat tidur"],
+      ["おやすみなさい", "Oyasuminasai", "Selamat tidur (sopan)"],
+      ["またね", "Mata ne", "Sampai nanti"],
+      ["じゃあね", "Jaa ne", "Sampai jumpa"],
+      ["バイバイ", "Bai bai", "Dadah"],
+      ["久しぶり！", "Hisashiburi!", "Lama tidak bertemu!"],
+      ["元気?", "Genki?", "Apa kabar?"],
+      ["元気だよ", "Genki da yo", "Aku baik"],
+      ["元気です", "Genki desu", "Saya baik"],
+      ["調子どう？", "Choushi dou?", "Bagaimana keadaanmu?"],
+      ["最近どう？", "Saikin dou?", "Akhir-akhir ini bagaimana?"]
+    ]],
+    ["Introduction", "Perkenalan", "", [
+      ["はじめまして", "Hajimemashite", "Salam kenal"],
+      ["私の名前は〇〇です", "Watashi no namae wa 〇〇 desu", "Namaku 〇〇"],
+      ["名前は何?", "Namae wa nani?", "Siapa namamu?"],
+      ["何て呼べばいい？", "Nante yobeba ii?", "Aku harus memanggilmu apa?"],
+      ["〇〇って呼んで", "〇〇 tte yonde", "Panggil aku 〇〇"],
+      ["どこから来たの？", "Doko kara kita no?", "Kamu berasal dari mana?"],
+      ["インドネシアから来たよ", "Indoneshia kara kita yo", "Aku dari Indonesia"],
+      ["日本人なの？", "Nihonjin na no?", "Kamu orang Jepang?"],
+      ["インドネシア人だよ", "Indoneshiajin da yo", "Aku orang Indonesia"],
+      ["何歳?", "Nansai?", "Umur berapa?"],
+      ["18歳だよ", "Juuhassai da yo", "Aku berumur 18 tahun"],
+      ["学生なの？", "Gakusei na no?", "Kamu seorang pelajar?"],
+      ["学生だよ", "Gakusei da yo", "Aku seorang pelajar"],
+      ["よろしくね", "Yoroshiku ne", "Senang berkenalan denganmu"],
+      ["会えて嬉しい", "Aete ureshii", "Senang bertemu denganmu"]
+    ]],
+    ["Daily Questions", "Pertanyaan sehari-hari", "", [
+      ["何してるの？", "Nani shiteru no?", "Sedang apa?"],
+      ["今何してる？", "Ima nani shiteru?", "Sekarang sedang apa?"],
+      ["どこにいるの？", "Doko ni iru no?", "Kamu sedang di mana?"],
+      ["どこに住んでるの？", "Doko ni sunderu no?", "Tinggal di mana?"],
+      ["今日は何するの？", "Kyou nani suru no?", "Hari ini mau ngapain?"],
+      ["もうご飯食べた？", "Mou gohan tabeta?", "Sudah makan?"],
+      ["何食べたの？", "Nani tabeta no?", "Tadi makan apa?"],
+      ["何時に起きた？", "Nanji ni okita?", "Bangun jam berapa?"],
+      ["何時に寝るの？", "Nanji ni neru no?", "Tidur jam berapa?"],
+      ["仕事してるの？", "Shigoto shiteru no?", "Kamu bekerja?"],
+      ["学校に行ってる？", "Gakkou ni itteru?", "Kamu sekolah?"],
+      ["休みなの？", "Yasumi na no?", "Sedang libur?"],
+      ["週末何する？", "Shuumatsu nani suru?", "Akhir pekan mau ngapain?"],
+      ["暇なの？", "Hima na no?", "Lagi senggang?"],
+      ["忙しい？", "Isogashii?", "Sibuk?"]
+    ]],
+    ["Getting to Know Someone", "Mengenal seseorang", "", [
+      ["趣味は何?", "Shumi wa nani?", "Hobimu apa?"],
+      ["好きな食べ物は何?", "Suki na tabemono wa nani?", "Makanan favoritmu apa?"],
+      ["好きな音楽は何?", "Suki na ongaku wa nani?", "Musik favoritmu apa?"],
+      ["好きな映画は何?", "Suki na eiga wa nani?", "Film favoritmu apa?"],
+      ["アニメ好き？", "Anime suki?", "Suka anime?"],
+      ["ゲームする？", "Geemu suru?", "Main game?"],
+      ["どんな音楽が好き？", "Donna ongaku ga suki?", "Suka musik seperti apa?"],
+      ["犬と猫、どっちが好き？", "Inu to neko, docchi ga suki?", "Lebih suka anjing atau kucing?"],
+      ["兄弟はいる？", "Kyoudai wa iru?", "Punya saudara?"],
+      ["彼氏いる？", "Kareshi iru?", "Punya pacar laki-laki?"],
+      ["彼女いる？", "Kanojo iru?", "Punya pacar perempuan?"],
+      ["日本のどこに住んでる？", "Nihon no doko ni sunderu?", "Tinggal di bagian mana Jepang?"],
+      ["インドネシア知ってる？", "Indoneshia shitteru?", "Tahu Indonesia?"],
+      ["海外に行ったことある？", "Kaigai ni itta koto aru?", "Pernah pergi ke luar negeri?"],
+      ["将来の夢は何?", "Shourai no yume wa nani?", "Apa cita-citamu?"]
+    ]],
+    ["Expressing Yourself", "Mengungkapkan sesuatu", "", [
+      ["そうだね", "Sou da ne", "Benar juga"],
+      ["そう思う", "Sou omou", "Aku pikir begitu"],
+      ["そうなんだ", "Sou nan da", "Oh, begitu"],
+      ["なるほど", "Naruhodo", "Oh, aku mengerti"],
+      ["本当に？", "Hontou ni?", "Benarkah?"],
+      ["すごい！", "Sugoi!", "Hebat!"],
+      ["やばい！", "Yabai!", "Gila! / Parah!"],
+      ["面白い！", "Omoshiroi!", "Menarik! / Lucu!"],
+      ["かわいい！", "Kawaii!", "Imut!"],
+      ["かっこいい！", "Kakkoii!", "Keren!"],
+      ["いいね！", "Ii ne!", "Bagus!"],
+      ["最高!", "Saikou!", "Terbaik!"],
+      ["ちょっと待って", "Chotto matte", "Tunggu sebentar"],
+      ["わからない", "Wakaranai", "Aku tidak mengerti"],
+      ["知らない", "Shiranai", "Aku tidak tahu"],
+      ["忘れちゃった", "Wasurechatta", "Aku lupa"],
+      ["疲れた", "Tsukareta", "Aku lelah"],
+      ["お腹すいた", "Onaka suita", "Aku lapar"],
+      ["眠い", "Nemui", "Aku mengantuk"],
+      ["大丈夫だよ", "Daijoubu da yo", "Tidak apa-apa"]
+    ]],
+    ["Reactions", "Merespons percakapan", "", [
+      ["え、本当?", "E, hontou?", "Hah, serius?"],
+      ["うそでしょ？", "Uso desho?", "Tidak mungkin, kan?"],
+      ["まじで？", "Maji de?", "Serius?"],
+      ["そうなの？", "Sou na no?", "Benarkah begitu?"],
+      ["なんで？", "Nande?", "Kenapa?"],
+      ["どうして？", "Doushite?", "Mengapa?"],
+      ["どういう意味?", "Dou iu imi?", "Apa maksudnya?"],
+      ["それは何?", "Sore wa nani?", "Itu apa?"],
+      ["いいと思う", "Ii to omou", "Menurutku bagus"],
+      ["私も！", "Watashi mo!", "Aku juga!"],
+      ["僕も！", "Boku mo!", "Aku juga! (umumnya laki-laki)"],
+      ["そうかも", "Sou kamo", "Mungkin juga"],
+      ["確かに", "Tashika ni", "Benar juga"],
+      ["わかった", "Wakatta", "Mengerti"],
+      ["わかったよ", "Wakatta yo", "Oke, aku mengerti"]
+    ]],
+    ["Asking for Help", "Meminta bantuan", "", [
+      ["手伝ってくれる？", "Tetsudatte kureru?", "Bisa bantu aku?"],
+      ["もう一度言って", "Mou ichido itte", "Katakan sekali lagi"],
+      ["ゆっくり話して", "Yukkuri hanashite", "Bicara pelan-pelan"],
+      ["ちょっと待って", "Chotto matte", "Tunggu sebentar"],
+      ["教えてくれる？", "Oshiete kureru?", "Bisa ajari aku?"],
+      ["これ何?", "Kore nani?", "Ini apa?"],
+      ["どうやって使うの？", "Dou yatte tsukau no?", "Bagaimana cara menggunakannya?"],
+      ["日本語で何て言うの？", "Nihongo de nante iu no?", "Ini disebut apa dalam bahasa Jepang?"],
+      ["英語で何て言うの？", "Eigo de nante iu no?", "Bagaimana mengatakannya dalam bahasa Inggris?"],
+      ["意味がわからない", "Imi ga wakaranai", "Aku tidak mengerti artinya"]
+    ]],
+    ["Talking About Languages", "Berbicara tentang bahasa", "Bagian ini penting karena kamu sedang belajar bahasa Jepang.", [
+      ["日本語を勉強してる", "Nihongo o benkyou shiteru", "Aku sedang belajar bahasa Jepang"],
+      ["日本語を少し話せる", "Nihongo o sukoshi hanaseru", "Aku bisa sedikit bahasa Jepang"],
+      ["日本語は難しい", "Nihongo wa muzukashii", "Bahasa Jepang sulit"],
+      ["日本語は面白い", "Nihongo wa omoshiroi", "Bahasa Jepang menarik"],
+      ["まだ初心者だよ", "Mada shoshinsha da yo", "Aku masih pemula"],
+      ["日本語が上手だね", "Nihongo ga jouzu da ne", "Bahasa Jepangmu bagus"],
+      ["日本語を教えて", "Nihongo o oshiete", "Ajari aku bahasa Jepang"],
+      ["英語を話せる？", "Eigo o hanaseru?", "Bisa bahasa Inggris?"],
+      ["日本語しか話せない？", "Nihongo shika hanasenai?", "Hanya bisa bahasa Jepang?"],
+      ["どうやって日本語を勉強したの？", "Dou yatte Nihongo o benkyou shita no?", "Bagaimana kamu belajar bahasa Jepang?"]
+    ]],
+    ["Ending Conversations", "Mengakhiri percakapan", "", [
+      ["そろそろ行くね", "Sorosoro iku ne", "Aku harus pergi sekarang"],
+      ["また話そうね", "Mata hanasou ne", "Ayo ngobrol lagi"],
+      ["話せて楽しかった", "Hanasete tanoshikatta", "Senang bisa ngobrol"],
+      ["今日はありがとう", "Kyou wa arigatou", "Terima kasih untuk hari ini"],
+      ["また会おうね", "Mata aou ne", "Sampai bertemu lagi"],
+      ["気をつけてね", "Ki o tsukete ne", "Hati-hati ya"],
+      ["おやすみ", "Oyasumi", "Selamat tidur"],
+      ["じゃあ、またね", "Jaa, mata ne", "Oke, sampai jumpa lagi"]
+    ]]
+  ];
+
+  // Kalimat yang artinya bersaing: tidak boleh muncul sebagai pilihan salah untuk satu sama lain,
+  // supaya selalu ada tepat satu jawaban yang benar.
+  var CLASH = [
+    ["おはよう", "おはようございます"],
+    ["おやすみ", "おやすみなさい"],
+    ["またね", "じゃあね", "バイバイ", "また会おうね", "じゃあ、またね"],
+    ["元気?", "調子どう？", "最近どう？"],
+    ["元気だよ", "元気です"],
+    ["はじめまして", "よろしくね", "会えて嬉しい", "話せて楽しかった"],
+    ["名前は何?", "何て呼べばいい？"],
+    ["私の名前は〇〇です", "〇〇って呼んで"],
+    ["インドネシアから来たよ", "インドネシア人だよ"],
+    ["何してるの？", "今何してる？"],
+    ["どこにいるの？", "どこに住んでるの？", "日本のどこに住んでる？"],
+    ["休みなの？", "暇なの？"],
+    ["好きな音楽は何?", "どんな音楽が好き？"],
+    ["そうだね", "そう思う", "確かに", "そうかも", "私も！", "僕も！"],
+    ["そうなんだ", "なるほど", "わかった", "わかったよ"],
+    ["本当に？", "え、本当?", "まじで？", "そうなの？", "うそでしょ？"],
+    ["すごい！", "やばい！", "かっこいい！", "いいね！", "最高!", "いいと思う"],
+    ["わからない", "知らない", "意味がわからない"],
+    ["なんで？", "どうして？"],
+    ["教えてくれる？", "日本語を教えて"]
+  ];
+
+  function nj(s) { return s.replace(/[?？!！、。，,\s]/g, ""); }
+  function nk(s) {
+    return s.toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9〇\s\/-]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  var CLASH_IDX = {};
+  CLASH.forEach(function (g, i) {
+    g.forEach(function (j) { var k = nj(j); (CLASH_IDX[k] = CLASH_IDX[k] || []).push("g" + i); });
+  });
+
+  var POOL = {};   // nj(jp) -> kalimat (satu objek per kalimat, walau muncul di dua kategori)
+  function mkItem(r) {
+    var k = nj(r[0]);
+    if (POOL[k]) return POOL[k];
+    var it = { jp: r[0], ro: r[1], arti: r[2], k: k, keys: ["a:" + nk(r[2])].concat(CLASH_IDX[k] || []) };
+    POOL[k] = it;
+    return it;
+  }
+  var CATS = CATS_RAW.map(function (c, i) {
+    return { key: String(i + 1), no: i + 1, name: c[0], sub: c[1], note: c[2], items: c[3].map(mkItem) };
+  });
+  var ALL = Object.keys(POOL).map(function (k) { return POOL[k]; });
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function clash(a, b) {
+    if (a === b) return true;
+    for (var i = 0; i < a.keys.length; i++) if (b.keys.indexOf(a.keys[i]) >= 0) return true;
+    return false;
+  }
+
+  // fmt: "jp2id" (Jepang -> pilih arti) atau "id2jp" (arti -> pilih kalimat Jepang)
+  function buildQuestion(it, fmt, pool, prevCorrect) {
+    var txt = function (x) { return fmt === "jp2id" ? x.arti : x.k; };
+    var seen = Object.create(null);
+    seen[txt(it)] = true;
+    var picks = [];
+    function add(list) {
+      shuffle(list.slice()).forEach(function (c) {
+        if (picks.length >= 3 || clash(it, c)) return;
+        var t = txt(c);
+        if (seen[t]) return;
+        seen[t] = true;
+        picks.push(c);
+      });
+    }
+    add(pool);
+    add(ALL);
+    var opts = [{ it: it, ok: true }].concat(picks.map(function (c) { return { it: c, ok: false }; }));
+    var n = 0, idx;
+    do {
+      shuffle(opts);
+      idx = opts.findIndex(function (o) { return o.ok; });
+      n++;
+    } while (n < 8 && idx === prevCorrect);
+    return { it: it, fmt: fmt, opts: opts, correct: idx };
+  }
+
+  // Susun urutan soal Latihan: tiap soal dari kategori berbeda dari soal sebelumnya.
+  function interleave(groups) {
+    var total = groups.reduce(function (n, g) { return n + g.length; }, 0);
+    for (var attempt = 0; attempt < 40; attempt++) {
+      var q = groups.map(function (g) { return shuffle(g.slice()); });
+      var out = [], last = -1, bad = false;
+      while (out.length < total) {
+        var cand = [], w = 0;
+        q.forEach(function (g, i) { if (g.length && i !== last) { cand.push(i); w += g.length; } });
+        if (!cand.length) { bad = true; break; }
+        var r = Math.random() * w, pick = cand[cand.length - 1];
+        for (var c = 0; c < cand.length; c++) { r -= q[cand[c]].length; if (r < 0) { pick = cand[c]; break; } }
+        out.push(q[pick].pop());
+        last = pick;
+      }
+      if (!bad) return out;
+    }
+    return shuffle([].concat.apply([], groups));
+  }
+
+  function pickEntries(key) {
+    if (key === "mix") {
+      var used = [];
+      var groups = CATS.map(function (c) {
+        var g = [];
+        shuffle(c.items.slice()).forEach(function (it) {
+          if (g.length < MIX_PER_CAT && used.indexOf(it) < 0) { used.push(it); g.push({ it: it, cat: c }); }
+        });
+        return g;
+      });
+      return interleave(groups);
+    }
+    var cat = CATS[Number(key) - 1];
+    return shuffle(cat.items.slice()).slice(0, MAX_PER_CAT).map(function (it) { return { it: it, cat: cat }; });
+  }
+
+  function makeQuestions(key, lastSig) {
+    var entries, sig, n = 0;
+    do {
+      entries = pickEntries(key);
+      sig = entries.map(function (e) { return e.it.k; }).join("|");
+      n++;
+    } while (sig === lastSig && n < 8);
+    var prev = -1;
+    var qs = entries.map(function (e) {
+      var fmt = Math.random() < 0.65 ? "jp2id" : "id2jp";
+      var q = buildQuestion(e.it, fmt, key === "mix" ? ALL : e.cat.items, prev);
+      q.cat = e.cat;
+      prev = q.correct;
+      return q;
+    });
+    return { qs: qs, sig: sig };
+  }
+  // ---- bc-logic:end
+
+  // ---------- Util DOM ----------
+  function h(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  var EXISTING = ["boot", "auth", "menu", "sub", "play", "done"].map($);
+  var MINE = ["bc-menu", "bc-study", "bc-quiz", "bc-result"].map($);
+
+  function bcShow(name) {
+    EXISTING.forEach(function (el) { el.hidden = true; });
+    MINE.forEach(function (el) { el.hidden = el.id !== name; });
+    window.scrollTo(0, 0);
+  }
+  function tile(o, onClick) {
+    var b = h("button", "tile");
+    b.type = "button";
+    var g = h("span", "tile-glyph bc-glyph", o.glyph);
+    g.setAttribute("aria-hidden", "true");
+    if (o.ja) g.lang = "ja";
+    var t = h("span");
+    t.appendChild(h("span", "tile-name", o.name));
+    t.appendChild(h("span", "tile-count", o.count));
+    b.appendChild(g);
+    b.appendChild(t);
+    b.appendChild(h("span", "tile-go", "→"));
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  function catTitle(key) {
+    return key === "mix" ? "10. Latihan" : CATS[Number(key) - 1].no + ". " + CATS[Number(key) - 1].name;
+  }
+  function optNode(it, fmt) {
+    var s = h("span");
+    if (fmt === "id2jp") {
+      var jp = h("span", "jp", it.jp);
+      jp.lang = "ja";
+      s.appendChild(jp);
+      s.appendChild(h("span", "bc-opt-r", it.ro));
+    } else {
+      s.textContent = it.arti;
+    }
+    return s;
+  }
+
+  // ---------- History ----------
+  function owner() {
+    var n = $("meName");
+    return (n && n.textContent.trim()) || "tamu";
+  }
+  function hkey() { return "ezan_hist_v1:" + owner(); }
+  function saveHist(e) { try { localStorage.setItem(hkey(), JSON.stringify(e)); } catch (_) { /* penyimpanan diblokir */ } }
+  function loadHist() {
+    try { var s = localStorage.getItem(hkey()); return s ? JSON.parse(s) : null; } catch (_) { return null; }
+  }
+  function recordBc(key) {
+    saveHist({ kind: "bc", key: key, menu: "Basic Conversation", cat: catTitle(key), at: Date.now() });
+  }
+  function recordFc() {
+    var label = ($("topicName").textContent || "").trim();
+    if (!label) return;
+    var i = label.indexOf(" · ");
+    var menu = i < 0 ? label : label.slice(0, i);
+    var sub = i < 0 ? "" : label.slice(i + 3);
+    var cat = !sub ? "Semua kartu" : (menu === "Hiragana" || menu === "Katakana" ? "Baris " + sub : sub);
+    saveHist({ kind: "fc", label: label, menu: menu, cat: cat, at: Date.now() });
+  }
+  function tileByName(root, names) {
+    var els = root.querySelectorAll(".tile");
+    for (var i = 0; i < els.length; i++) {
+      var n = els[i].querySelector(".tile-name");
+      if (n && names.indexOf(n.textContent) >= 0) return els[i];
+    }
+    return null;
+  }
+  function resumeFc(e) {
+    var label = e.label || "", i = label.indexOf(" · ");
+    var parent = i < 0 ? label : label.slice(0, i);
+    var sub = i < 0 ? "" : label.slice(i + 3);
+    var t = tileByName($("groups"), [parent]);
+    if (!t) { window.EzanUI.show("menu"); return; }
+    t.click();
+    if (!$("sub").hidden) {
+      var st = tileByName($("subTiles"), sub ? ["Baris " + sub, sub] : ["Semua " + parent]);
+      if (st) st.click();
+    }
+  }
+  var hbtn = $("hbtn"), hpanel = $("hpanel");
+  function closeHist() { hpanel.hidden = true; hbtn.setAttribute("aria-expanded", "false"); }
+  function openHist() {
+    var body = $("hbody");
+    body.textContent = "";
+    var e = loadHist();
+    if (!e) {
+      body.appendChild(h("p", "hist-empty", "Belum ada. Pilih topik atau kategori dulu, nanti muncul di sini."));
+    } else {
+      body.appendChild(h("p", "hist-menu", e.menu));
+      body.appendChild(h("p", "hist-cat", e.cat));
+      var when = new Date(e.at).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      body.appendChild(h("p", "hist-when", when));
+      var go = h("button", "hist-go", "Lanjutkan belajar");
+      go.type = "button";
+      go.addEventListener("click", function () {
+        closeHist();
+        if (e.kind === "bc") openStudy(e.key); else resumeFc(e);
+      });
+      body.appendChild(go);
+    }
+    hpanel.hidden = false;
+    hbtn.setAttribute("aria-expanded", "true");
+  }
+  hbtn.addEventListener("click", function () { if (hpanel.hidden) openHist(); else closeHist(); });
+  document.addEventListener("click", function (ev) {
+    if (!hpanel.hidden && !hpanel.contains(ev.target) && !hbtn.contains(ev.target)) closeHist();
+  });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !hpanel.hidden) closeHist(); });
+
+  // ---------- Menu utama: tambah grup "Percakapan" ----------
+  var totalPhrases = CATS.reduce(function (n, c) { return n + c.items.length; }, 0);
+  (function () {
+    var sec = h("section", "group");
+    var head = h("div", "group-head");
+    head.appendChild(h("h2", null, "Percakapan"));
+    head.appendChild(h("p", null, "Kalimat sehari-hari + kuis"));
+    sec.appendChild(head);
+    var list = h("div", "tiles");
+    list.appendChild(tile(
+      { glyph: "話", ja: true, name: "Basic Conversation", count: CATS.length + " kategori · " + totalPhrases + " kalimat · kuis 5 detik" },
+      function () { bcShow("bc-menu"); }
+    ));
+    sec.appendChild(list);
+    $("groups").appendChild(sec);
+  })();
+
+  // ---------- Menu Basic Conversation ----------
+  (function () {
+    var box = $("bcmTiles");
+    CATS.forEach(function (c) {
+      box.appendChild(tile(
+        { glyph: String(c.no), name: c.name, count: c.sub + " · " + c.items.length + " kalimat" },
+        function () { openStudy(c.key); }
+      ));
+    });
+    box.appendChild(tile(
+      { glyph: "10", name: "Latihan", count: "Coba gunakan kalimatnya! · " + (CATS.length * MIX_PER_CAT) + " soal acak" },
+      function () { openStudy("mix"); }
+    ));
+  })();
+
+  // ---------- Layar belajar ----------
+  var CUR = null;
+  function openStudy(key) {
+    CUR = key;
+    var body = $("bcsBody");
+    body.textContent = "";
+    $("bcsTitle").textContent = catTitle(key);
+    if (key === "mix") {
+      $("bcsSub").textContent = "Coba gunakan kalimatnya! Sekarang kita uji sedikit pemahamanmu. Pilih terjemahan yang benar.";
+      $("bcsCount").textContent = (CATS.length * MIX_PER_CAT) + " soal";
+      var ul = h("ul", "bc-cats");
+      CATS.forEach(function (c) {
+        var li = h("li", "bc-catrow");
+        li.appendChild(h("span", null, c.no + ". " + c.name));
+        li.appendChild(h("span", "muted", MIX_PER_CAT + " soal"));
+        ul.appendChild(li);
+      });
+      body.appendChild(ul);
+      $("bcsHint").textContent = "Soal berasal dari semua kategori. Soal dan pilihan jawaban diacak, 5 detik per soal.";
+      $("bcsStart").textContent = "Mulai latihan";
+    } else {
+      var cat = CATS[Number(key) - 1];
+      $("bcsSub").textContent = cat.sub + (cat.note ? ". " + cat.note : "");
+      $("bcsCount").textContent = cat.items.length + " kalimat";
+      var table = h("div", "bc-table");
+      var hd = h("div", "bc-head");
+      hd.appendChild(h("span", null, "Jepang · Cara baca"));
+      hd.appendChild(h("span", null, "Arti"));
+      table.appendChild(hd);
+      var ol = h("ul", "bc-list");
+      cat.items.forEach(function (it) {
+        var li = h("li", "bc-phrase");
+        var left = h("div", "bc-jp");
+        var jp = h("span", null, it.jp);
+        jp.lang = "ja";
+        left.appendChild(jp);
+        left.appendChild(h("span", "bc-ro", it.ro));
+        li.appendChild(left);
+        li.appendChild(h("div", "bc-arti", it.arti));
+        ol.appendChild(li);
+      });
+      table.appendChild(ol);
+      body.appendChild(table);
+      $("bcsHint").textContent = Math.min(MAX_PER_CAT, cat.items.length) + " soal · 5 detik per soal · soal dan pilihan diacak tiap kali";
+      $("bcsStart").textContent = "Mulai soal";
+    }
+    bcShow("bc-study");
+    recordBc(key);
+  }
+
+  // ---------- Kuis ----------
+  var Q = null;          // kuis yang sedang jalan
+  var RES = null;        // kunci kuis terakhir (untuk tombol di layar hasil)
+  var LAST = {};         // tanda urutan soal terakhir per kategori
+
+  function stopTimers() {
+    if (!Q) return;
+    if (Q.tId) { clearInterval(Q.tId); Q.tId = null; }
+    if (Q.aId) { clearTimeout(Q.aId); Q.aId = null; }
+  }
+  function abortQuiz() { stopTimers(); Q = null; }
+
+  function startQuiz(key) {
+    abortQuiz();
+    var made = makeQuestions(key, LAST[key]);
+    LAST[key] = made.sig;
+    Q = { key: key, title: catTitle(key), qs: made.qs, i: 0, answers: [], locked: false, tId: null, aId: null, deadline: 0 };
+    $("bcqTitle").textContent = key === "mix" ? "Latihan" : CATS[Number(key) - 1].name;
+    bcShow("bc-quiz");
+    recordBc(key);
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    var q = Q.qs[Q.i];
+    Q.locked = false;
+    $("bcqCounter").textContent = (Q.i + 1) + " / " + Q.qs.length;
+    $("bcqProg").style.width = ((Q.i + 1) / Q.qs.length * 100) + "%";
+    var main = $("bcqMain"), sub = $("bcqSub");
+    if (q.fmt === "jp2id") {
+      $("bcqLabel").textContent = "Apa arti kalimat ini?";
+      main.textContent = q.it.jp;
+      main.lang = "ja";
+      main.classList.remove("is-id");
+      sub.textContent = q.it.ro;
+    } else {
+      $("bcqLabel").textContent = "Pilih kalimat Jepangnya";
+      main.textContent = q.it.arti;
+      main.lang = "id";
+      main.classList.add("is-id");
+      sub.textContent = "";
+    }
+    var box = $("bcqOpts");
+    box.textContent = "";
+    q.opts.forEach(function (o, i) {
+      var b = h("button", "bc-opt");
+      b.type = "button";
+      b.appendChild(h("span", "bc-opt-k", String(i + 1)));
+      var t = h("span", "bc-opt-t");
+      t.appendChild(optNode(o.it, q.fmt));
+      b.appendChild(t);
+      b.addEventListener("click", function () { choose(i); });
+      box.appendChild(b);
+    });
+    $("bcqTLabel").textContent = "Sisa waktu";
+    $("bcqBar").classList.remove("low");
+    startTimer();
+  }
+
+  function startTimer() {
+    stopTimers();
+    Q.deadline = performance.now() + QUIZ_MS;
+    Q.tId = setInterval(tick, 50);
+    tick();
+  }
+  function tick() {
+    if (!Q || Q.locked) return;
+    var left = Q.deadline - performance.now();
+    if (left <= 0) { onTimeout(); return; }
+    $("bcqBar").style.transform = "scaleX(" + (left / QUIZ_MS).toFixed(3) + ")";
+    $("bcqSecs").textContent = String(Math.ceil(left / 1000));
+    $("bcqBar").classList.toggle("low", left <= 2000);
+  }
+  function lockOptions(chosen) {
+    var btns = $("bcqOpts").children;
+    for (var k = 0; k < btns.length; k++) btns[k].disabled = true;
+    if (chosen >= 0 && btns[chosen]) btns[chosen].classList.add("sel");
+  }
+  function choose(i) {
+    if (!Q || Q.locked) return;
+    Q.locked = true;
+    stopTimers();
+    Q.answers.push(i);
+    lockOptions(i);
+    Q.aId = setTimeout(next, 220);
+  }
+  function onTimeout() {
+    if (!Q || Q.locked) return;
+    Q.locked = true;
+    stopTimers();
+    Q.answers.push(-1);
+    lockOptions(-1);
+    $("bcqSecs").textContent = "0";
+    $("bcqBar").style.transform = "scaleX(0)";
+    $("bcqTLabel").textContent = "Waktu habis";
+    Q.aId = setTimeout(next, 500);
+  }
+  function next() {
+    if (!Q) return;
+    Q.i += 1;
+    if (Q.i >= Q.qs.length) finish(); else renderQuestion();
+  }
+
+  // ---------- Hasil ----------
+  function finish() {
+    stopTimers();
+    var done = Q;
+    Q = null;
+    var score = 0, missed = 0, wrong = [];
+    done.qs.forEach(function (q, k) {
+      var a = done.answers[k];
+      if (a === q.correct) score++;
+      else { if (a < 0) missed++; wrong.push({ q: q, a: a }); }
+    });
+    RES = { key: done.key, title: done.title };
+    renderResult(done, score, missed, wrong);
+    bcShow("bc-result");
+
+    // Satu sesi selesai: sistem EXP lama yang menghitung dan menyimpan (lewat event yang sudah ada).
+    document.dispatchEvent(new CustomEvent("ezan:session-complete", {
+      detail: { topic: "Basic Conversation · " + done.title, cards: done.qs.length }
+    }));
+    var er = $("expResult");
+    if (er && !er.hidden) {
+      var box = h("div", "bc-exp");
+      box.appendChild(h("strong", null, $("expGain").textContent));
+      box.appendChild(h("span", null, $("expLevel").textContent));
+      var anchor = $("bcrBody").querySelector(".bc-score");
+      if (anchor) anchor.insertAdjacentElement("afterend", box);
+    }
+  }
+
+  function renderResult(done, score, missed, wrong) {
+    var total = done.qs.length;
+    var pct = Math.round(score / total * 100);
+    $("bcrTitle").textContent = "Hasil · " + done.title;
+    var body = $("bcrBody");
+    body.textContent = "";
+
+    var sc = h("div", "bc-score");
+    sc.setAttribute("role", "status");
+    var num = h("div", "bc-score-num", String(score));
+    num.appendChild(h("small", null, " / " + total));
+    sc.appendChild(num);
+    sc.appendChild(h("div", "bc-score-cap", "soal dijawab benar (" + pct + "%)"));
+    sc.appendChild(h("p", "bc-score-msg",
+      pct === 100 ? "Sempurna. Semua jawabanmu benar." :
+      pct >= 80 ? "Bagus, tinggal beberapa yang perlu dicek." :
+      pct >= 50 ? "Lumayan. Baca lagi bagian yang salah di bawah." :
+      "Masih perlu latihan. Pelajari lagi kategorinya, lalu ulangi."));
+    var chips = h("div", "bc-chips");
+    chips.appendChild(h("span", "bc-chip ok", "Benar " + score));
+    chips.appendChild(h("span", "bc-chip bad", "Salah " + (wrong.length - missed)));
+    chips.appendChild(h("span", "bc-chip", "Waktu habis " + missed));
+    sc.appendChild(chips);
+    body.appendChild(sc);
+
+    if (!wrong.length) {
+      body.appendChild(h("p", "bc-perfect", "Tidak ada jawaban yang salah."));
+    } else {
+      body.appendChild(h("h3", "bc-sec-title", "Jawaban yang perlu dicek (" + wrong.length + ")"));
+      var ul = h("ul", "bc-review");
+      wrong.forEach(function (w) {
+        var q = w.q, li = h("li", "bc-rv");
+        var qn = h("div", "bc-rv-q");
+        if (q.fmt === "jp2id") {
+          var jp = h("span", "jp", q.it.jp);
+          jp.lang = "ja";
+          qn.appendChild(jp);
+          qn.appendChild(h("small", "bc-opt-r", q.it.ro));
+        } else {
+          qn.textContent = q.it.arti;
+        }
+        li.appendChild(qn);
+
+        var mine = h("div", "bc-rv-row bad");
+        mine.appendChild(h("span", "bc-rv-lab", "Jawabanmu"));
+        var ma = h("div", "bc-rv-a");
+        if (w.a < 0) ma.textContent = "Tidak dijawab (waktu habis)";
+        else ma.appendChild(reviewAnswer(q.opts[w.a].it, q.fmt));
+        mine.appendChild(ma);
+        li.appendChild(mine);
+
+        var right = h("div", "bc-rv-row ok");
+        right.appendChild(h("span", "bc-rv-lab", "Jawaban benar"));
+        var ra = h("div", "bc-rv-a");
+        ra.appendChild(reviewAnswer(q.it, q.fmt));
+        right.appendChild(ra);
+        li.appendChild(right);
+        ul.appendChild(li);
+      });
+      body.appendChild(ul);
+    }
+    $("bcrStudy").hidden = done.key === "mix";
+  }
+  function reviewAnswer(it, fmt) {
+    var s = h("span");
+    if (fmt === "id2jp") {
+      var jp = h("span", "jp", it.jp);
+      jp.lang = "ja";
+      s.appendChild(jp);
+      s.appendChild(h("small", null, it.ro));
+    } else {
+      s.textContent = it.arti;
+    }
+    return s;
+  }
+
+  // ---------- Navigasi ----------
+  $("bcmBack").addEventListener("click", function () { window.EzanUI.show("menu"); });
+  $("bcsBack").addEventListener("click", function () { bcShow("bc-menu"); });
+  $("bcsStart").addEventListener("click", function () { startQuiz(CUR); });
+  $("bcqExit").addEventListener("click", function () {
+    var key = Q ? Q.key : CUR;
+    abortQuiz();
+    openStudy(key);
+  });
+  $("bcrMenu").addEventListener("click", function () { bcShow("bc-menu"); });
+  $("bcrOther").addEventListener("click", function () { bcShow("bc-menu"); });
+  $("bcrAgain").addEventListener("click", function () { startQuiz(RES.key); });
+  $("bcrStudy").addEventListener("click", function () { openStudy(RES.key); });
+
+  document.addEventListener("keydown", function (e) {
+    if (!Q || $("bc-quiz").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[1-4]$/.test(e.key) && Q.qs[Q.i].opts[Number(e.key) - 1]) choose(Number(e.key) - 1);
+  });
+
+  // ---------- Sinkron dengan layar lama ----------
+  // Layar lama dikelola kode lama. Bila salah satunya tampil, layar tambahan ini disembunyikan.
+  var wasPlay = false;
+  function sync() {
+    var existingVisible = EXISTING.some(function (el) { return !el.hidden; });
+    if (existingVisible) {
+      MINE.forEach(function (el) { if (!el.hidden) el.hidden = true; });
+      abortQuiz();
+    }
+    var playOn = !$("play").hidden;
+    if (playOn && !wasPlay) recordFc();
+    wasPlay = playOn;
+    var showHist = !$("menu").hidden || !$("sub").hidden || !$("bc-menu").hidden;
+    hbtn.hidden = !showHist;
+    document.body.setAttribute("data-hist", showHist ? "on" : "off");
+    if (!showHist) closeHist();
+  }
+  var mo = new MutationObserver(sync);
+  EXISTING.concat(MINE).forEach(function (el) { mo.observe(el, { attributes: true, attributeFilter: ["hidden"] }); });
+  sync();
+})();
 </script>
 </body>
 </html>
