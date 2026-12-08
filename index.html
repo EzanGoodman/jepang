@@ -695,6 +695,61 @@ body[data-hist="on"] #app { padding-bottom: 4.75rem; }
   cursor: pointer;
 }
 </style>
+<!-- ===== Tambahan: Tema neon "Learning Japanese" (blok terpisah, menimpa lewat variabel CSS, tidak mengubah CSS lama) ===== -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style id="neon-style">
+:root:root:root{color-scheme:dark;--bg:#0b0613;--surface:#1a0f2e;--ink:#f6efff;--muted:#b9a5d9;--line:#43266f;--guide:#43266f;--accent:#b45cff;--accent-ink:#fff;--accent-soft:#2c1650;--b-newbie-bg:#2c1650;--b-newbie-fg:#e6cfff;--b-mid-bg:#3b1a63;--b-mid-fg:#f0d9ff;--b-native-bg:#4a1d80;--b-native-fg:#fff;--err-bg:#3a1530;--err-fg:#ffb3c8;--ok:#5fd39a;--ok-soft:#12372a;--bad:#ff8b9a;--bad-soft:#3f1d2b;--font-ui:"Outfit","Plus Jakarta Sans",system-ui,sans-serif}
+body{background:radial-gradient(120% 55% at 50% 0%,#2a1250 0%,#0b0613 62%) fixed,#0b0613}
+body::after{content:"";position:fixed;inset:auto 0 0;height:20vh;background:linear-gradient(to top,rgba(124,58,237,.32),transparent);pointer-events:none;z-index:0}
+#app{max-width:40rem;position:relative;z-index:1}
+.screen:not(#menu){width:100%;max-width:34rem;margin-inline:auto}
+#menu .intro,#groups{display:none}
+/* kartu kaca ungu */
+.me,.tile,.ncat,.nrow,.bc-note,.bc-table,.bc-qcard,.bc-score,.bc-rv,.bc-cats,.lb-row,.bc-opt,.modal,.hist-panel{background:linear-gradient(160deg,rgba(124,58,237,.26),rgba(58,20,108,.22));border:1px solid rgba(168,85,247,.45);box-shadow:0 0 22px rgba(139,60,255,.16),inset 0 0 14px rgba(168,85,247,.10)}
+.modal,.hist-panel{background:#150a26}
+.tile-glyph,.box{background-color:#12081f;border-color:rgba(168,85,247,.6);color:#d9a8ff}
+.primary,.hist-go{background:linear-gradient(90deg,#8b3dff,#c14bff);box-shadow:0 0 18px rgba(168,85,247,.5)}
+.primary[data-state="count"]{background:var(--accent-soft);box-shadow:none}
+.progress span,.exp-bar span,.bc-bar{background:linear-gradient(90deg,#7c3aed,#c26bff)}
+.hist-btn{background:rgba(26,15,46,.85);border-color:rgba(168,85,247,.5)}
+.ghost,.secondary,.tab{border-color:rgba(168,85,247,.45)}
+/* judul */
+.nhead{display:flex;align-items:center;justify-content:center;gap:16px;margin:4px 0 2px;color:#e8b6ff}
+.nhead::before,.nhead::after{content:"";flex:1;max-width:9rem;height:1px;background:linear-gradient(90deg,transparent,#a855f7)}
+.nhead::after{transform:scaleX(-1)}
+.nhead svg{width:2.4rem;height:2.4rem;filter:drop-shadow(0 0 8px #c26bff)}
+.ntitle{margin:0 0 18px;text-align:center;font-size:clamp(2rem,9vw,2.8rem);font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.ntitle span{background:linear-gradient(90deg,#a855f7,#e056fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* profil */
+.me{width:100%;max-width:33rem;margin:0 auto}
+.avatar{background:radial-gradient(#7a2fd0,#3d1380);color:#fff;box-shadow:0 0 16px rgba(168,85,247,.6)}
+.badge::before{content:"★ "}
+.me-streak .num::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.25em;background:#c26bff;-webkit-mask:var(--flame) center/contain no-repeat;mask:var(--flame) center/contain no-repeat;--flame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-7 1 1 1 2 2 3 1-2 1-5 1-8z'/%3E%3C/svg%3E")}
+.me-streak .lbl{text-transform:capitalize}
+.me-actions .ghost{display:flex;gap:8px;align-items:center;justify-content:center;border-radius:12px;background:rgba(124,58,237,.18)}
+.me-actions .ghost::before{content:"";width:1.1rem;height:1.1rem;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#btnLb{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z'/%3E%3C/svg%3E")}
+#btnLogout{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='7' fill='none' stroke='%23000' stroke-width='3' stroke-dasharray='3 2.2'/%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3C/svg%3E")}
+/* tiga baris utama */
+.nrows{display:grid;gap:10px;width:100%;max-width:33rem;margin:18px auto 0}
+.nrow{display:grid;grid-template-columns:3.5rem 1fr auto;align-items:center;gap:14px;width:100%;padding:8px 16px 8px 8px;border:1.5px solid #b45cff;border-radius:14px;box-shadow:0 0 20px rgba(168,85,247,.35),inset 0 0 14px rgba(168,85,247,.12);text-align:left;cursor:pointer}
+.nrow-g{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:10px;background:#12081f;border:1px solid #43266f;font:600 1.9rem/1 var(--font-kana);color:#c46bff}
+.nrow b{display:block;font-weight:600;font-size:1.05rem}
+.nrow small{display:block;color:var(--muted);font-size:.8rem}
+.nrow i{font-style:normal;color:var(--ink);font-size:1.3rem}
+/* grid kategori */
+.ngrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 0}
+@media(min-width:32rem){.ngrid{grid-template-columns:repeat(4,1fr)}}
+.ncat{display:grid;justify-items:center;align-content:center;gap:3px;min-height:6.2rem;padding:10px 6px;border-radius:14px;text-align:center;font:inherit;color:inherit;cursor:pointer}
+.ncat .ic{font-size:1.8rem;line-height:1.1;filter:grayscale(1) sepia(1) hue-rotate(235deg) saturate(3.4) brightness(1.3)}
+.ncat .ic.num{font:600 1.5rem/1.3 var(--font-ui);filter:none;color:#d58cff}
+.ncat[data-nat] .ic{filter:none}
+.ncat b{font-size:.85rem;font-weight:600;line-height:1.2}
+.ncat small{color:var(--muted);font-size:.72rem}
+@media(hover:hover){.ncat:hover,.nrow:hover{border-color:#e0a8ff;box-shadow:0 0 26px rgba(192,100,255,.45)}}
+.petal{position:fixed;z-index:0;width:14px;height:20px;border-radius:0 90% 0 90%;background:linear-gradient(135deg,#9b4dff,#5b21b6);opacity:.7;pointer-events:none}
+#vc-play .stage[data-kind=word] .box .glyph{font-family:var(--font-emoji),var(--font-ui)}
+</style>
 </head>
 <body>
 <main id="app">
@@ -2471,6 +2526,170 @@ lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
   var mo = new MutationObserver(sync);
   EXISTING.concat(MINE).forEach(function (el) { mo.observe(el, { attributes: true, attributeFilter: ["hidden"] }); });
   sync();
+})();
+</script>
+<script id="neon-script">
+/* ===== Tambahan: menu neon + kategori kosakata baru. Blok terpisah: tidak mengubah kode lama.
+   Hiragana, Katakana, Basic Conversation, dan Hewan tetap dijalankan kode lama (tile lama diklik lewat kode). ===== */
+(function () {
+  "use strict";
+  var $ = function (i) { return document.getElementById(i); };
+  var h = function (t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+
+  // [nama, ikon, kartu]. Kartu: "gambar kana romaji arti" dipisah "/".
+  var D = [
+    ["Tumbuhan", "🌿", "🌸 さくら sakura bunga sakura/🌻 ひまわり himawari bunga matahari/🌹 バラ bara mawar/🌷 チューリップ chuurippu tulip/🌳 き ki pohon/🎋 たけ take bambu/🍁 もみじ momiji daun maple/🌵 サボテン saboten kaktus/🌾 いね ine padi/🌿 くさ kusa rumput"],
+    ["Makanan & Minuman", "🍴", "🍎 りんご ringo apel/🍌 バナナ banana pisang/🍊 みかん mikan jeruk mandarin/🍓 いちご ichigo stroberi/🍚 ごはん gohan nasi/🍞 パン pan roti/🥚 たまご tamago telur/🥩 にく niku daging/🐟 さかな sakana ikan/💧 みず mizu air/🍵 おちゃ ocha teh/🥛 ぎゅうにゅう gyuunyuu susu/☕ コーヒー koohii kopi/🍜 ラーメン raamen ramen/🍣 すし sushi sushi/🍙 おにぎり onigiri nasi kepal"],
+    ["Benda", "📦", "👜 かばん kaban tas/☂️ かさ kasa payung/⌚ とけい tokei jam/📖 ほん hon buku/✏️ えんぴつ enpitsu pensil/✂️ はさみ hasami gunting/🔑 かぎ kagi kunci/🪑 いす isu kursi/📞 でんわ denwa telepon/📱 スマホ sumaho ponsel pintar/💻 パソコン pasokon komputer/👓 めがね megane kacamata/📺 テレビ terebi televisi/🚲 じてんしゃ jitensha sepeda/🚗 くるま kuruma mobil"],
+    ["Warna", "🎨", "🔴 あか aka merah/🔵 あお ao biru/🟡 きいろ kiiro kuning/🟢 みどり midori hijau/🟣 むらさき murasaki ungu/🟠 オレンジ orenji oranye/🟤 ちゃいろ chairo cokelat/⚫ くろ kuro hitam/⚪ しろ shiro putih/🩷 ピンク pinku merah muda/🩶 はいいろ haiiro abu-abu/🩵 みずいろ mizuiro biru muda"],
+    ["Angka", "123", "0 ゼロ zero nol/1 いち ichi satu/2 に ni dua/3 さん san tiga/4 よん yon empat/5 ご go lima/6 ろく roku enam/7 なな nana tujuh/8 はち hachi delapan/9 きゅう kyuu sembilan/10 じゅう juu sepuluh/100 ひゃく hyaku seratus/1000 せん sen seribu/10000 いちまん ichiman sepuluh ribu"],
+    ["Waktu", "📅", "🌅 あさ asa pagi/☀️ ひる hiru siang/🌆 ゆうがた yuugata sore/🌙 よる yoru malam/📅 きょう kyou hari ini/⏪ きのう kinou kemarin/⏩ あした ashita besok/🕐 いま ima sekarang/⏳ じかん jikan waktu/🎍 ことし kotoshi tahun ini"],
+    ["Tempat", "🏠", "🏠 いえ ie rumah/🏫 がっこう gakkou sekolah/🚉 えき eki stasiun/🏥 びょういん byouin rumah sakit/🏦 ぎんこう ginkou bank/🏨 ホテル hoteru hotel/🏪 コンビニ konbini minimarket/✈️ くうこう kuukou bandara/🍽️ レストラン resutoran restoran/🏬 みせ mise toko/⛩️ じんじゃ jinja kuil Shinto/🏞️ こうえん kouen taman"],
+    ["Orang", "👤", "🧑 ひと hito orang/👨 おとこ otoko laki-laki/👩 おんな onna perempuan/🧒 こども kodomo anak/👶 あかちゃん akachan bayi/🧑‍🤝‍🧑 ともだち tomodachi teman/👨‍👩‍👧 かぞく kazoku keluarga/🧑‍🏫 せんせい sensei guru/🧑‍🎓 がくせい gakusei pelajar/🧑‍⚕️ いしゃ isha dokter"],
+    ["Tubuh", "🧍", "👁️ め me mata/👂 みみ mimi telinga/👃 はな hana hidung/👄 くち kuchi mulut/✋ て te tangan/🦶 あし ashi kaki/🙂 かお kao wajah/🦷 は ha gigi/🦴 ほね hone tulang/👆 ゆび yubi jari/🫀 しんぞう shinzou jantung"],
+    ["Emosi", "🎭", "😊 うれしい ureshii senang/😢 かなしい kanashii sedih/😠 おこる okoru marah/😲 おどろく odoroku terkejut/😨 こわい kowai takut/😴 ねむい nemui mengantuk/😆 たのしい tanoshii seru/😳 はずかしい hazukashii malu/😰 しんぱい shinpai khawatir/🥰 すき suki suka"],
+    ["Aktivitas", "🏃", "🍽️ たべる taberu makan/🥤 のむ nomu minum/😴 ねる neru tidur/🏃 はしる hashiru berlari/🏊 およぐ oyogu berenang/🚶 あるく aruku berjalan/📖 よむ yomu membaca/✍️ かく kaku menulis/👀 みる miru melihat/🗣️ はなす hanasu berbicara/🎮 あそぶ asobu bermain/🎤 うたう utau bernyanyi/🛒 かう kau membeli"],
+    ["Cuaca", "⛅", "☀️ はれ hare cerah/☁️ くもり kumori berawan/🌧️ あめ ame hujan/❄️ ゆき yuki salju/💨 かぜ kaze angin/⚡ かみなり kaminari petir/🌀 たいふう taifuu topan/🌫️ きり kiri kabut/🥵 あつい atsui panas/🥶 さむい samui dingin/🌈 にじ niji pelangi"],
+    ["Alam", "🏔️", "⛰️ やま yama gunung/🌊 うみ umi laut/🏞️ かわ kawa sungai/☀️ たいよう taiyou matahari/🌙 つき tsuki bulan/⭐ ほし hoshi bintang/🔥 ひ hi api/🌲 もり mori hutan/🪨 いし ishi batu/🏝️ しま shima pulau/🌋 かざん kazan gunung berapi"],
+    ["Pakaian", "👔", "👕 ふく fuku pakaian/👔 シャツ shatsu kemeja/👖 ズボン zubon celana/👗 ワンピース wanpiisu gaun/🧦 くつした kutsushita kaus kaki/👟 くつ kutsu sepatu/🧢 ぼうし boushi topi/🧤 てぶくろ tebukuro sarung tangan/🧣 マフラー mafuraa syal/🧥 コート kooto mantel/👘 きもの kimono kimono"],
+    ["Frasa Sehari-hari", "💬", "🙏 ありがとう arigatou terima kasih/🙇 すみません sumimasen permisi atau maaf/😔 ごめんなさい gomennasai maaf/🤲 おねがいします onegaishimasu tolong/🍽️ いただきます itadakimasu selamat makan/😋 ごちそうさま gochisousama terima kasih atas makanannya/🚪 いってきます ittekimasu aku berangkat/👋 いってらっしゃい itterasshai hati-hati di jalan/🏠 ただいま tadaima aku pulang/🏡 おかえり okaeri selamat datang kembali/👌 だいじょうぶ daijoubu tidak apa-apa/💡 わかりました wakarimashita saya mengerti/💼 おつかれさま otsukaresama terima kasih atas kerja kerasnya/💪 がんばって ganbatte semangat"]
+  ];
+  D.forEach(function (d) {
+    d[2] = d[2].split("/").map(function (s) { var p = s.split(" "); return { q: p[0], kana: p[1], ro: p[2], arti: p.slice(3).join(" ") }; });
+  });
+
+  var app = $("app"), menu = $("menu"), groups = $("groups");
+  var EX = ["boot", "auth", "menu", "sub", "play", "done"].map($);
+  var BC = ["bc-menu", "bc-study", "bc-quiz", "bc-result"].map($);
+  var nm = function (t) { var n = t.querySelector(".tile-name"); return n ? n.textContent : ""; };
+  var orig = function (name) { return [].slice.call(groups.querySelectorAll(".tile")).filter(function (t) { return nm(t) === name; })[0]; };
+
+  // Tile lama yang diganti kategori baru dilepas dari menu lama (kodenya tetap utuh), supaya History membuka versi baru.
+  ["Tumbuhan", "Makanan & Minuman", "Alam & Benda"].forEach(function (n) { var t = orig(n); if (t) t.remove(); });
+
+  // Tile tersembunyi di #groups: dipakai History untuk melanjutkan kategori baru.
+  var mine = {}, sec = h("section", "group"), list = h("div", "tiles");
+  D.forEach(function (d) {
+    var t = h("button", "tile"); t.type = "button";
+    var tx = h("span"); tx.appendChild(h("span", "tile-name", d[0])); tx.appendChild(h("span", "tile-count", d[2].length + " kartu"));
+    t.appendChild(tx); t.addEventListener("click", function () { play(d); });
+    mine[d[0]] = t; list.appendChild(t);
+  });
+  sec.appendChild(list); groups.appendChild(sec);
+
+  // ---------- Tampilan menu ----------
+  var first = menu.firstElementChild;
+  var hd = h("div", "nhead");
+  hd.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="translate(12 12)"><ellipse rx="3.2" ry="5.4" cy="-5"/><ellipse rx="3.2" ry="5.4" cy="-5" transform="rotate(72)"/><ellipse rx="3.2" ry="5.4" cy="-5" transform="rotate(144)"/><ellipse rx="3.2" ry="5.4" cy="-5" transform="rotate(216)"/><ellipse rx="3.2" ry="5.4" cy="-5" transform="rotate(288)"/></g><circle cx="12" cy="12" r="1.6" fill="#0b0613"/></svg>';
+  var tt = h("h1", "ntitle"); tt.appendChild(document.createTextNode("Learning ")); tt.appendChild(h("span", null, "Japanese"));
+  menu.insertBefore(hd, first); menu.insertBefore(tt, first);
+
+  var rows = h("div", "nrows");
+  [["Hiragana", "あ"], ["Katakana", "ア"], ["Basic Conversation", "話"]].forEach(function (r) {
+    var o = orig(r[0]); if (!o) return;
+    var b = h("button", "nrow"); b.type = "button";
+    var g = h("span", "nrow-g", r[1]); g.lang = "ja"; g.setAttribute("aria-hidden", "true");
+    var t = h("span"); t.appendChild(h("b", null, r[0])); t.appendChild(h("small", null, o.querySelector(".tile-count").textContent));
+    b.appendChild(g); b.appendChild(t); b.appendChild(h("i", null, "›"));
+    b.addEventListener("click", function () { o.click(); });
+    rows.appendChild(b);
+  });
+  menu.appendChild(rows);
+
+  var grid = h("div", "ngrid");
+  ["Hewan", "Tumbuhan", "Makanan & Minuman", "Benda", "Warna", "Angka", "Waktu", "Tempat", "Orang", "Tubuh", "Emosi", "Aktivitas", "Cuaca", "Alam", "Pakaian", "Frasa Sehari-hari"].forEach(function (name) {
+    var d = D.filter(function (x) { return x[0] === name; })[0], o = d ? mine[name] : orig(name);
+    if (!o) return;
+    var n = d ? d[2].length : ((o.querySelector(".tile-count").textContent.match(/(\d+) kartu/) || [0, "?"])[1]);
+    var b = h("button", "ncat"); b.type = "button";
+    var ic = h("span", "ic" + (d && d[1] === "123" ? " num" : ""), d ? d[1] : "🐾"); ic.setAttribute("aria-hidden", "true");
+    if (name === "Tumbuhan") b.setAttribute("data-nat", "");
+    b.appendChild(ic); b.appendChild(h("b", null, name)); b.appendChild(h("small", null, n + " kartu"));
+    b.addEventListener("click", function () { o.click(); });
+    grid.appendChild(b);
+  });
+  menu.appendChild(grid);
+
+  [[6, 5, 20], [18, 10, -30], [8, 88, 40], [22, 93, -20], [34, 3, 10], [30, 82, 60]].forEach(function (p) {
+    var s = h("span", "petal"); s.style.top = p[0] + "%"; s.style.left = p[1] + "%"; s.style.transform = "rotate(" + p[2] + "deg)";
+    s.setAttribute("aria-hidden", "true"); document.body.appendChild(s);
+  });
+
+  // ---------- Pemutar kartu (tampilan sama dengan pemutar lama) ----------
+  function mkScreen(id, html) { var s = h("section", "screen"); s.id = id; s.hidden = true; s.innerHTML = html; app.appendChild(s); return s; }
+  mkScreen("vc-play", '<header class="bar"><button id="vcBack" class="ghost" type="button">← Menu</button><h2 id="vcName" class="topic-name"></h2><span id="vcCnt" class="counter"></span></header><div class="progress" aria-hidden="true"><span id="vcProg"></span></div><div class="stage" data-kind="word"><div class="box" data-kind="word"><span id="vcGlyph" class="glyph"></span></div><div id="vcAns" class="answer" aria-live="polite"><div class="ph" aria-hidden="true">?</div><div id="vcRev" class="reveal"></div></div></div><button id="vcBtn" class="primary" type="button" data-state="ask"><span id="vcFill" class="fill" aria-hidden="true"></span><span id="vcLbl" class="primary-label">Udah jawab</span></button>');
+  mkScreen("vc-done", '<div class="done-body"><p class="done-kana" lang="ja" aria-hidden="true">おわり</p><h2>Semua kartu sudah lewat</h2><p id="vcSub" class="muted"></p><div id="vcExp"></div></div><div class="actions"><button id="vcAgain" class="primary" type="button">Ulang, urutan diacak</button><button id="vcMenu" class="secondary" type="button">Balik ke menu</button></div>');
+
+  var MY = ["vc-play", "vc-done"].map($), P = null, t1 = null, t2 = null;
+  function clr() { clearTimeout(t1); clearTimeout(t2); }
+  function only(id) { EX.concat(BC).forEach(function (e) { e.hidden = true; }); MY.forEach(function (e) { e.hidden = e.id !== id; }); window.scrollTo(0, 0); }
+  function leave() { clr(); P = null; MY.forEach(function (e) { e.hidden = true; }); window.EzanUI.show("menu"); }
+  function shuf(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function btn(st, l) { $("vcBtn").dataset.state = st; $("vcLbl").textContent = l; }
+  function remember(n) {
+    try { var o = ($("meName").textContent || "").trim() || "tamu"; localStorage.setItem("ezan_hist_v1:" + o, JSON.stringify({ kind: "fc", label: n, menu: n, cat: "Semua kartu", at: Date.now() })); } catch (e) { /* penyimpanan diblokir */ }
+  }
+
+  function play(d) {
+    P = { d: d, deck: shuf(d[2].slice()), i: 0, s: "ask" };
+    $("vcName").textContent = d[0];
+    only("vc-play"); card(); remember(d[0]);
+    $("vcBtn").focus({ preventScroll: true });
+  }
+  function card() {
+    clr();
+    var c = P.deck[P.i], g = $("vcGlyph"), r = $("vcRev"), f = $("vcFill");
+    P.s = "ask"; g.textContent = c.q; g.setAttribute("role", "img"); g.setAttribute("aria-label", "Gambar yang harus ditebak");
+    r.textContent = "";
+    var k = h("div", "ans-kana", c.kana); k.lang = "ja"; r.appendChild(k);
+    r.appendChild(h("div", "ans-romaji", c.ro)); r.appendChild(h("div", "ans-arti", c.arti));
+    $("vcAns").classList.remove("shown");
+    $("vcCnt").textContent = (P.i + 1) + " / " + P.deck.length;
+    $("vcProg").style.width = ((P.i + 1) / P.deck.length * 100) + "%";
+    f.style.transition = "none"; f.style.transform = "scaleX(0)";
+    btn("ask", "Udah jawab");
+  }
+  function press() {
+    if (!P) return;
+    if (P.s === "ask") {
+      P.s = "count"; btn("count", "Jawaban muncul dalam 2…");
+      var f = $("vcFill"); f.style.transition = "none"; f.style.transform = "scaleX(0)"; void f.offsetWidth;
+      f.style.transition = "transform 2s linear"; f.style.transform = "scaleX(1)";
+      t1 = setTimeout(function () { btn("count", "Jawaban muncul dalam 1…"); }, 1000);
+      t2 = setTimeout(function () { if (!P) return; P.s = "next"; $("vcAns").classList.add("shown"); btn("next", P.i === P.deck.length - 1 ? "Selesai" : "Lanjut →"); }, 2000);
+    } else if (P.s === "next") {
+      P.i += 1;
+      if (P.i >= P.deck.length) fin(); else card();
+    }
+  }
+  function fin() {
+    var d = P.d, n = P.deck.length, ex = $("vcExp");
+    clr(); $("vcSub").textContent = n + " kartu " + d[0] + " sudah kamu tebak.";
+    only("vc-done"); ex.textContent = "";
+    // Sistem EXP lama yang menghitung dan menyimpan, lewat event yang sudah ada.
+    document.dispatchEvent(new CustomEvent("ezan:session-complete", { detail: { topic: d[0], cards: n } }));
+    var er = $("expResult");
+    if (er && !er.hidden) {
+      var b = h("div", "bc-exp"); b.appendChild(h("strong", null, $("expGain").textContent)); b.appendChild(h("span", null, $("expLevel").textContent)); ex.appendChild(b);
+    }
+    $("vcAgain").focus({ preventScroll: true });
+  }
+
+  $("vcBtn").addEventListener("click", press);
+  $("vcBack").addEventListener("click", leave);
+  $("vcMenu").addEventListener("click", leave);
+  $("vcAgain").addEventListener("click", function () { if (P) play(P.d); });
+  document.addEventListener("keydown", function (e) {
+    if ($("vc-play").hidden && $("vc-done").hidden) return;
+    if (e.key === "Escape") { leave(); return; }
+    if (!$("vc-play").hidden && e.target === document.body && (e.key === " " || e.key === "Enter")) { e.preventDefault(); press(); }
+  });
+
+  // Bila layar lama dipakai (login, menu, dst.), layar tambahan ini disembunyikan.
+  var mo = new MutationObserver(function () {
+    if (EX.concat(BC).some(function (e) { return !e.hidden; })) { clr(); MY.forEach(function (e) { e.hidden = true; }); }
+  });
+  EX.concat(BC).forEach(function (e) { mo.observe(e, { attributes: true, attributeFilter: ["hidden"] }); });
 })();
 </script>
 </body>
